@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrology Insight</title>
+    <style>
+        .container{
+            border:1px solid black;
+            background-color: blue;
+            height: 800px;
+            width:500px;
+            padding:20px;
+        }
+        .astrology{
+            display: flex;
+            justify-content: center;
+        }
+        input{
+            padding:20px;
+            width:400px;
+            border-radius: 10px;
+            border:none;
+            margin-bottom: 10px;
+        }
+        label{
+            font-size: 20px;
+            font-weight:bolder;
+        }
+        button{
+            background-color: rgb(12, 218, 218);
+            color:white;
+            width:450px;
+            padding:30px;
+            border-radius: 20px;
+            border:none;
+            font-size:18px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body style="background-color: aqua;color:white;display: flex;justify-content: center;height: 100vh;">
+    <div class="container">
+        <div class="astrology">
+            <h2>Astrology Insight</h2>
+        </div>
+        <div class="input" style="display: flex;justify-content: center;">
+            <form>
+                <label for="name">Full Name</label><br>
+                <input type="text" id="name"><br>
+
+                <label for="surname">Sur Name</label><br>
+                <input type="text" id="surname"><br>
+
+                <label for="date">Date of Birth</label><br>
+                <input type="text" id="date"><br>
+
+                <label for="month">Month</label><br>
+                <input type="text" id="month"><br>
+
+                <label for="year">Year</label><br>
+                <input type="text" id="year"><br><br>
+
+                <button type="submit">Get Insight</button>
+                <h3>Result:</h3>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let s = [
+            "You are lucky today!",
+            "Stars are shining bright for you!",
+            "Your energy is powerful!",
+            "A new opportunity awaits you!"
+        ];
+
+        let form = document.querySelector("form");
+        form.addEventListener("submit",(e)=>{
+        e.preventDefault();
+
+            let name = document.querySelector("#name").value;
+            let surname = document.querySelector("#surname").value;
+            let dob = document.querySelector("#date").value;
+            let month = document.querySelector("#month").value;
+            let year = document.querySelector("#year").value;
+
+
+            let t=Math.floor(Math.random()*s.length);
+            let text=`Hi ${name} ${surname} born on ${dob}-${month}-${year}${s[t]}`;
+
+            let h3=document.querySelector("h3");
+            h3.innerText=text;
+            form.reset();
+        });
+    </script>
+</body>
+</html>

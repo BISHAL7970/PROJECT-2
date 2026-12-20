@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+   body{
+    background: linear-gradient(45deg, rgb(177, 107, 107), rgb(43, 43, 109));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color:white;
+   }
+   .container{
+    border: 1px solid black;
+    padding:30px;
+    
+   }
+   input{
+    padding:20px;
+    width:400px;
+    border-radius: 10px;
+    font-size: 40px;
+   }
+   button{
+    height: 100px;
+    width: 100px;
+    border-radius:50%;
+    position:relative;
+    right:6px;
+    bottom:8px;
+    
+   }
+   .text ul{
+    position: relative;
+    font-size: 30px;
+    background-color: rgb(5,31,31);
+    text-align: left;
+   }
+   .text ul i{
+    position: absolute;
+    right:10px;
+   }
+</style>
+<body">
+    <div class="container">
+       <div class="t" style="display:flex;justify-content: center;"> <h2>To Do App</h2></div>
+        <input type="text" id="search" placeholder="enter Task">
+        
+        <button>Add Task</button>
+        <div class="text"></div>
+    </div>
+    <script>
+       
+        
+        let btn=document.querySelector("button");
+        let text=document.querySelector(".text");
+
+        btn.addEventListener("click",function(){
+           let input=document.querySelector("#search").value;
+
+          if(input==""){
+            alert("enter your task");
+          }
+          else{
+           
+            let val=document.createElement("ul");
+            val.innerHTML=`${input} <i class="fa-solid fa-trash"></i>`
+            text.appendChild(val);
+            document.querySelector("#search").value="";
+            
+            val.querySelector("i").addEventListener("click",function(){
+                val.remove();
+            })
+          }
+          
+        })
+
+
+    </script>
+</body>
+</html>

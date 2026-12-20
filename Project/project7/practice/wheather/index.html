@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #e3f2fd; }
+    .weather-box { margin: 50px auto; padding: 20px; width: 320px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+    input { padding: 10px; width: 80%; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    button { padding: 10px; background: #2196f3; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #1976d2; }
+    .result { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="weather-box">
+    <h2>🌤 Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Check Weather</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <!-- Embedded JavaScript -->
+  <script>
+    async function getWeather() {
+        let city = document.getElementById("city").value;
+        let apiKey = "f83e9d5e7086ec7f31347ff4db9019cb"; // Your API key
+        let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+       let ur= `https://api.openweathermap.org/data/2.5/weather?q={city}&appid={YOUR_API_KEY}&units=metric`;
+
+        try {
+            let response = await fetch(url);
+            let data = await response.json();
+
+            if (data.cod === 200) {
+                document.getElementById("result").innerHTML = `
+                    <p><b>${data.name}, ${data.sys.country}</b></p>
+                    <p>🌡 Temp: ${data.main.temp} °C</p>
+                    <p>💨 Wind: ${data.wind.speed} m/s</p>
+                    <p>☁️ Weather: ${data.weather[0].description}</p>
+                `;
+            } else {
+                document.getElementById("result").innerHTML = "❌ City not found!";
+            }
+        } catch (error) {
+            document.getElementById("result").innerHTML = "⚠️ Error fetching data!";
+        }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+</head>
+<body style="display:flex;justify-content: center;align-items: center;background-color: blueviolet;height:100vh;">
+    <div class="container">
+        <h1>Generate Password</h1>
+        <input type="text" placeholder="password" class="pass" readonly>
+        <br><br>
+        <button>Generate Password</button>
+    </div>
+    <script>
+        let pass = document.querySelector(".pass");
+        let length = 10;
+
+        let upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        let lowerCase = "abcdefghijklmnopqrstuvwxyz";
+        let number = "0123456789";
+        let symbol = "@#$%^&*()_+~|}{[]></-=";
+
+        function createPassword() {
+            let chars = upperCase + lowerCase + number + symbol;
+            let password = "";
+
+            // Ensure at least one of each type
+            password += upperCase[Math.floor(Math.random() * upperCase.length)];
+            password += lowerCase[Math.floor(Math.random() * lowerCase.length)];
+            password += number[Math.floor(Math.random() * number.length)];
+            password += symbol[Math.floor(Math.random() * symbol.length)];
+
+            // Fill remaining length
+            while (password.length < length) {
+                password += chars[Math.floor(Math.random() * chars.length)];
+            }
+
+            return password;
+        }
+
+        let btn = document.querySelector("button");
+        btn.addEventListener("click", () => {
+            let newPassword = createPassword();
+            pass.value = newPassword;   // show in input box
+        });
+    </script>
+</body>
+</html>

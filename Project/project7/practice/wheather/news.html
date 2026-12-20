@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>News App</title>
+  <style>
+    body{font-family:Arial;background:#f0f8ff;text-align:center;}
+    .container{margin:20px auto;padding:20px;width:80%;max-width:800px;background:#fff;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);}
+    select,button{padding:10px;margin:10px;border-radius:5px;border:1px solid #ccc;}
+    button{background:#2196f3;color:#fff;border:none;cursor:pointer;}
+    button:hover{background:#1976d2;}
+    .news{margin-top:20px;text-align:left;}
+    .article{border-bottom:1px solid #ddd;padding:10px;}
+    .article h3{margin:0;color:#2196f3;}
+    .article p{margin:5px 0;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📰 News App</h2>
+    <select id="category">
+      <option value="general">General</option>
+      <option value="business">Business</option>
+      <option value="technology">Technology</option>
+      <option value="sports">Sports</option>
+      <option value="health">Health</option>
+      <option value="science">Science</option>
+      <option value="entertainment">Entertainment</option>
+    </select>
+    <button onclick="getNews()">Get News</button>
+    <div class="news" id="news"></div>
+  </div>
+
+  <script>
+   async function getNews(){
+  let category=document.getElementById("category").value;
+  let apiKey="a3521c2cbd2a410bb537c8e4375669f1";
+
+  // Try 'everything' for better results
+  let url=`https://newsapi.org/v2/everything?q=${category}&language=en&apiKey=${apiKey}`;
+
+  try{
+    let response=await fetch(url);
+    let data=await response.json();
+
+    let newsBox=document.getElementById("news");
+    newsBox.innerHTML="";
+
+    if(data.articles && data.articles.length>0){
+      data.articles.forEach(article=>{
+        newsBox.innerHTML+=`
+          <div class="article">
+            <h3>${article.title}</h3>
+            <p>${article.description || "No description available"}</p>
+            <a href="${article.url}" target="_blank">Read more</a>
+          </div>`;
+      });
+    }else{
+      newsBox.innerHTML="<p>No news found!</p>";
+    }
+  }catch(error){
+    document.getElementById("news").innerHTML="⚠️ Error fetching news!";
+  }
+}
+
+  </script>
+</body>
+</html>

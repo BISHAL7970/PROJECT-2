@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .container{
+            height: 600px;
+            width:400px;
+            border: 1px solid black;
+            background-color: white;
+            border-radius: 20px;
+            border: none;
+
+        }
+        body{
+            background-color: aqua;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            
+        }
+        .text{
+            display: flex;
+            justify-content: center;
+        }
+        input{
+            padding: 20px;
+            border-radius: 20px;
+            
+        }
+        .icon{
+            font-size: 50px;
+            margin-top: 12px;
+        }
+        .search{
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text">
+            <h2>Weather app</h2>
+
+        </div>
+        <div class="search">
+            <input type="text"  id="name" placeholder="enter city">
+        
+        
+        </div>
+       <div class="button" style="display: flex;justify-content: center;;">
+         <button style="width:200px;padding:10px;border-radius: 20px;margin:20px">Search</button>
+       </div>
+        <h3>Result:</h3>
+        
+    </div> 
+
+    <script>
+       
+        let btn=document.querySelector("button");
+        let h3=document.querySelector("h3");
+
+        btn.addEventListener("click",async()=>{
+             let city=document.querySelector("#name").value.trim();
+            let apiKey="f83e9d5e7086ec7f31347ff4db9019cb"; 
+
+            let url=`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+            try{
+              let response=await fetch(url);
+              let data=await response.json();
+
+              if(data.cod==200){
+                  h3.innerHTML=`
+                  <p>Weather Deatails</P>
+                  <p>${data.name}${data.sys.country}</P>
+                  <p>Temp:${data.main.temp}</P>
+                  <p>Wind:${data.wind.speed}</P>
+                  <p>Weather:${data.weather[0].description}</P>
+                  `;
+              }else{
+                h3.innerHTML="city not found";
+              }
+            }
+            catch(error){
+             h3.innerHTML="error fetching data";
+            }
+        })
+       
+        
+
+
+        
+
+    </script>
+</body>
+</html>

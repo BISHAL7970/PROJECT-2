@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black;color:white;display:flex;justify-content: center;align-items: center;height: 100vh;">
+    <div class="container">
+        <h1>Olympic count-down timer</h1>
+        <h3>Timer</h3>
+    </div>
+
+    <script>
+       setInterval(()=>{
+        let currTime=new Date();
+       let olympicTime=new Date(2028,6,14).getTime();
+
+       let timer=olympicTime-currTime;
+
+       let day=Math.floor((timer)/(1000*60*60*24));
+       timer%=1000*60*60*24
+       let hour=Math.floor((timer)/(1000*60*60));
+       timer%=1000*60*60;
+       let minute=Math.floor((timer)/(1000*60));
+       timer%=1000*60;
+       let second=Math.floor((timer)/(1000));
+      timer%=1000
+       
+       let h3=document.querySelector("h3");
+       h3.innerText=`${day} :Days  ${hour}  :hour${minute} :minute ${second} :second`
+
+       },1000)
+
+    </script>
+</body>
+</html>

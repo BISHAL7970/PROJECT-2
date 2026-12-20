@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Currency Converter</title>
+  <style>
+    body{font-family:Arial;text-align:center;background:#f0f8ff;}
+    .container{margin:50px auto;padding:20px;width:350px;background:#fff;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);}
+    select,input,button{padding:10px;margin:10px;border-radius:5px;border:1px solid #ccc;}
+    button{background:#2196f3;color:#fff;border:none;cursor:pointer;}
+    button:hover{background:#1976d2;}
+    .result{margin-top:20px;font-size:18px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💱 Currency Converter</h2>
+    <input type="number" id="amount" placeholder="Enter amount" value="1"><br>
+    <select id="from"></select>
+    <select id="to"></select><br>
+    <button id="convertBtn">Convert</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    let fromSelect=document.querySelector("#from");
+    let toSelect=document.querySelector("#to");
+    let btn=document.querySelector("#convertBtn");
+    let result=document.querySelector("#result");
+
+    let apiKey="3b946a8e6b9eb1ebc38e360ff586c60a"; // अपना API key डालो
+    let base="USD"; // default base currency
+
+    // Load currencies dynamically
+    async function loadCurrencies(){
+      let url=`https://v6.exchangerate-api.com/v6/${apiKey}/latest/${base}`;
+      let response=await fetch(url);
+      let data=await response.json();
+
+      if(data.result==="success"){
+        let currencies=Object.keys(data.conversion_rates);
+        currencies.forEach(cur=>{
+          let option1=document.createElement("option");
+          option1.value=cur; option1.text=cur;
+          fromSelect.appendChild(option1);
+
+          let option2=document.createElement("option");
+          option2.value=cur; option2.text=cur;
+          toSelect.appendChild(option2);
+        });
+        fromSelect.value="INR"; // default
+        toSelect.value="EUR";  // default
+      }
+    }
+
+    // Convert function
+    btn.addEventListener("click", async ()=>{
+      let amount=document.querySelector("#amount").value;
+      let from=fromSelect.value;
+      let to=toSelect.value;
+      let url=`https://v6.exchangerate-api.com/v6/${apiKey}/latest/${from}`;
+
+      try{
+        let response=await fetch(url);
+        let data=await response.json();
+
+        if(data.result==="success"){
+          let rate=data.conversion_rates[to];
+          let converted=(amount*rate).toFixed(2);
+          result.innerHTML=`<p>${amount} ${from} = <b>${converted} ${to}</b></p>`;
+        }else{
+          result.innerHTML="❌ Conversion failed!";
+        }
+      }catch(error){
+        result.innerHTML="⚠️ Error fetching data!";
+      }
+    });
+
+    loadCurrencies(); // initialize dropdowns
+  </script>
+</body>
+</html>

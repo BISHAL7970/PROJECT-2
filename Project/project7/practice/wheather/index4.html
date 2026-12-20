@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Currency Converter</title>
+  <style>
+    body{font-family:Arial;text-align:center;background:#f0f8ff;}
+    .container{margin:50px auto;padding:20px;width:350px;background:#fff;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.2);}
+    select,input,button{padding:10px;margin:10px;border-radius:5px;border:1px solid #ccc;}
+    button{background:#2196f3;color:#fff;border:none;cursor:pointer;}
+    button:hover{background:#1976d2;}
+    .result{margin-top:20px;font-size:18px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💱 Currency Converter</h2>
+    <input type="number" id="amount" placeholder="Enter amount" value="1">
+    <br>
+    <select id="from">
+      <option value="USD">USD</option>
+      <option value="INR" selected>INR</option>
+      <option value="EUR">EUR</option>
+      <option value="GBP">GBP</option>
+      <option value="JPY">JPY</option>
+    </select>
+    <select id="to">
+      <option value="USD">USD</option>
+      <option value="INR">INR</option>
+      <option value="EUR" selected>EUR</option>
+      <option value="GBP">GBP</option>
+      <option value="JPY">JPY</option>
+    </select>
+    <br>
+    <button id="convertBtn">Convert</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    let btn=document.querySelector("#convertBtn");
+     let result=document.querySelector("#result");
+    
+    btn.addEventListener("click",async()=>{
+        let from=document.querySelector("#from").value;
+        let to=document.querySelector("#to").value;
+        let amount=document.querySelector("#amount").value;
+       
+        let apiKey="8f5f92a7d8f7761dcd368c87"
+        let url=`https://v6.exchangerate-api.com/v6/${apiKey}/latest/${from}`;
+         
+        try{
+            let response=await fetch(url);
+            let data=await response.json();
+
+            if(data.result=="success"){
+                let conversion=data.conversion_rates[to];
+                let converted=(amount*conversion).toFixed(2);
+                
+              result.innerHTML=`${amount} ${from} = ${converted} ${to}`;
+                
+            }
+            else{
+                result.innerHTML="not conversion";
+            }
+
+
+        }
+        catch(error){
+            result.innerHTML="fetch error";
+        }
+
+
+    })
+  </script>
+</body>
+</html>

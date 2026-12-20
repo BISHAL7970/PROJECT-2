@@ -1,0 +1,35 @@
+body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      text-align: center;
+    }
+    .btn {
+      height: 200px;
+      width: 200px;
+      border-radius: 20%;
+      border: 2px solid black;
+      margin: 1rem;
+      cursor: pointer;
+    }
+    .line1, .line2 {
+      display: flex;
+      justify-content: center;
+    }
+    .flash {
+  background-color: yellow !important;
+  
+}
+
+    .red { background-color: red; }
+    .green { background-color: green; }
+    .yellow { background-color: yellow; }
+    .purple { background-color: purple; }
+
+   .userFlash{
+    background-color: green;
+   }
