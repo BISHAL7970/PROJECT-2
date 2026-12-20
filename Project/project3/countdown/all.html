@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+    margin:0;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+    height:100vh;
+    font-family:cursive;
+    background-color:slateblue;
+}
+h2{
+    color:white;
+    text-transform: uppercase;
+    letter-spacing:4px;
+}
+.year{
+    font-size:5em;
+    color:white;
+    font-weight:bold;
+}
+.countdown{
+    margin:30px;
+    background-color:rgba(0,0,0,.1);
+    width:100%;
+    color:white;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.countdown div{
+    margin:0 15px;
+    font-size:2.5em;
+    font-weight:500;
+    position:relative;
+}
+.countdown div::before{
+    content:"";
+    position:absolute;
+    bottom:-30px;
+    text-transform: uppercase;
+    
+    font-size:.35em;
+}
+.countdown #day::before{
+    content:"Days";
+}
+.countdown #hour::before{
+    content:"Hours";
+}
+.countdown #minute::before{
+    content:"Minutes";
+}
+.countdown #second::before{
+    content:"Second";
+}
+    </style>
+</head>
+<body>
+    <h2>Countdown to new Year</h2>
+    <div class="year">2022</div>
+    <div class="countdown">
+        <div id="day">00</div>
+        <div id="hour">00</div>
+        <div id="minute">00</div>
+        <div id="second">00</div>
+    </div>
+    <script>
+        const Days=document.getElementById("day");
+const Hours=document.getElementById("hour");
+const Minutes=document.getElementById("minute");
+const Seconds=document.getElementById("second");
+
+const targetDate=new Date("January 1 2027 00:00:00").getTime();
+
+function timer(){
+    const currentDate=new Date().getTime();
+    const distance=targetDate-currentDate;
+
+    const days=Math.floor(distance/1000/60/60/24);
+    const hours=Math.floor(distance/1000/60/60)%24;
+    const minutes=Math.floor(distance/1000/60)%60;
+    const seconds=Math.floor(distance/1000)%60;
+
+    Days.innerHTML=days;
+    Hours.innerHTML=hours;
+    Minutes.innerHTML=minutes;
+    Seconds.innerHTML=seconds;
+}
+ const interval = setInterval(timer, 1000);
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+body{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    min-height:100vh;
+    background-color: lightgreen;
+}
+.container{
+    background-color: lightblue;
+    display:flex;
+    flex-direction: column;
+    padding:20px;
+    box-shadow: 0 0 10px rgba(0,0,0,.3);
+}
+
+.input{
+    padding:10px;
+    background:transparent;
+    margin:10px;
+    
+}
+.btn{
+    background-color: lightgreen;
+    padding:10px;
+    border-radius:5px;
+    border:none;
+    font-size:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,.3);
+    cursor:pointer;
+;}
+.btn:hover{
+    box-shadow:0 0 5px rgba(0,0,0,.3) ;
+    transition:all 300ms ease;
+}

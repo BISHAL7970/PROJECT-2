@@ -1,0 +1,38 @@
+.slider-container{
+    position:relative;
+    height:300px;
+    width:500px;
+    overflow: hidden;
+    border-radius:10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.3);
+}
+body{
+    margin:0;
+    height:100vh;
+    background-color: wheat;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.image-container{
+    display:flex;
+    transition:transform 0.4s ease-in-out;
+   
+}
+.btn{
+    position:absolute;
+    top:50%;
+    color:white;
+    font-size:20px;
+    opacity:.5;
+    cursor:pointer;
+}
+.btn.prev{
+    left:10px;
+}
+.btn.next{
+    right:10px;
+}
+.btn:hover{
+    opacity:1;
+}

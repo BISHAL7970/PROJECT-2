@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+    display:flex;
+    justify-content: center;
+    height:100vh;
+    align-items: center;
+    margin:0;
+}
+.password-container{
+    background-color:pink;
+    width:500px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 8px rgba(0,0,0,.3);
+    margin:10px;
+}
+.input-container{
+    border:solid 2px black;
+    padding:10px;
+    border-radius:10px;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.input{
+    border:none;
+    background-color: transparent;
+    outline:none;
+    font-size:24px;
+    letter-spacing:4px;
+}
+.input::placeholder{
+    letter-spacing: 0px;
+}
+.fa-copy{
+    cursor:pointer;
+    opacity:.3;
+}
+.fa-copy:hover{
+    opacity:.7;
+}
+.btn{
+    background:black;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    margin:10px 0;
+    font-size:20px;
+}
+.btn:hover{
+    background-color: green;;
+}
+.btn:active{
+    transform:scale(0.95);
+}
+.alert-container{
+    position:fixed;
+    width:300px;
+    height:50px;
+    background-color: lightgreen;
+    right:20px;
+    bottom:20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.3);
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    font-size:20px;
+
+}
+    </style>
+</head>
+<body>
+    <div class="password-container">
+         <h2>Random Password Generator</h2>
+        <div class="input-container">
+       
+        <input type="text" id="input"
+        class="input" placeholder="Create password" readonly>
+        <i class="fa-regular fa-copy"></i>
+
+    </div>
+   
+    <button class="btn">Generate</button>
+   
+    <div class="alert-container">password copied</div>
+    </div>
+     <script src="script.js"></script>
+     <script>
+        const btnE1=document.querySelector(".btn");
+const inputE1=document.getElementById("input");
+const copyIconE1=document.querySelector(".fa-copy");
+btnE1.addEventListener("click",()=>{
+    createPassword();r
+})
+function createPassword(){
+    const chars="0123456789abcdefghijklmnopqrstuvwxyz!@#$%^&*()_+?:{}[]ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const passwordLength=16;
+    let password="";
+    for (let index = 0; index < passwordLength; index++) {
+        const randomNum=Math.floor(Math.random()*chars.length);
+        password+=chars.substring
+        (randomNum,randomNum+1);
+       
+        
+    }
+    inputE1.value=password;
+     alertContainerE1.innerText=password+"copied";
+}
+copyIconE1.addEventListener("click",()=>{
+    copyPassword();
+    alertContainerE1.classList.remove("active");
+})
+function copyPassword(){
+    inputE1.select();
+    inputE1.setSelectionRange(0,9999);
+    navigator.clipboard.writeText(inputE1.value);
+
+}
+     </script>
+</body>
+</html>

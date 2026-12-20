@@ -1,0 +1,41 @@
+<?php
+include 'db.php';
+if(isset($_POST['sb'])){
+    $name=$_POST['name'];
+     $email=$_POST['email'];
+      $mobile=$_POST['mobile'];
+       $password=$_POST['password'];
+
+       $sql="update crud set id=$id,name='$name',email='$email',mobile='$mobile',password='$password'";
+       $execute=mysqli_query($con,$sql);
+       if($execute){
+        echo "updated successfully";
+       }
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <form action="update.php" method="post">
+  <div class="mb-3">
+    <label  class="form-label">Enter name</label>
+    <input type="text" class="form-control" placeholder="enter your name" name="name">
+    <label  class="form-label">Enter email</label>
+    <input type="text" class="form-control" placeholder="enter your email" name="email">
+    <label  class="form-label">Enter mobile</label>
+    <input type="text" class="form-control" placeholder="enter your mobile" name="mobile">
+    <label  class="form-label">Enter password</label>
+    <input type="text" class="form-control" placeholder="enter your password" name="password">
+    <input type="submit" value="Update" name="sb" class="btn btn-primary">
+     </form>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</html>

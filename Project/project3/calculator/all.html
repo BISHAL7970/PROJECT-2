@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="p2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .slider-container{
+    position:relative;
+    height:300px;
+    width:500px;
+    overflow: hidden;
+    border-radius:10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,.3);
+}
+body{
+    margin:0;
+    height:100vh;
+    background-color: wheat;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.image-container{
+    display:flex;
+    transition:transform 0.4s ease-in-out;
+   
+}
+.btn{
+    position:absolute;
+    top:50%;
+    color:white;
+    font-size:20px;
+    opacity:.5;
+    cursor:pointer;
+}
+.btn.prev{
+    left:10px;
+}
+.btn.next{
+    right:10px;
+}
+.btn:hover{
+    opacity:1;
+}
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="image-container">
+            <img src="https://picsum.photos/id/1/500/300" alt="image">
+            <img src="https://picsum.photos/id/237/500/300" alt="image">
+            <img src="https://picsum.photos/id/10/500/300" alt="image">
+            <img src="https://picsum.photos/id/20/500/300" alt="image">
+            <img src="https://picsum.photos/id/5/500/300" alt="image">
+            <img src="https://picsum.photos/id/4/500/300" alt="image">
+        </div>
+        <i class="fa-solid fa-angles-left btn prev"></i>
+        <i class="fa-solid fa-angles-right btn next"></i>
+
+    </div>
+    <script >
+        const nextBtn=document.querySelector(".next");
+        const prevBtn=document.querySelector(".prev");
+        const images=document.querySelectorAll(".image-container img");
+        const imageContainer=document.querySelector(".image-container");
+        let currentImg=0;
+
+        nextBtn.addEventListener("click",()=>{
+            currentImg++;
+            showImg();
+        })
+        prevBtn.addEventListener("click",()=>{
+            currentImg--;
+            showImg();
+        })
+        function showImg(){
+            if(currentImg>=images.length){
+                currentImg=0;
+            }
+            else if(currentImg<0){
+                currentImg=images.length-1;
+            }
+            imageContainer.style.transform=`translateX(-${currentImg*500}px)`;
+        }
+       
+
+       
+
+    </script>
+</body>
+</html>

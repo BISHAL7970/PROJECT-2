@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="p1.css">
+    <style>
+        .container{
+    height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+}
+button{
+    height:60px;
+    width:60px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    margin:10px;
+    background-color: rgb(95, 97, 97);
+    color:white;
+    box-shadow:2px 2px 3px;
+}
+.calculator{
+    background-color: rgb(86, 91, 89);
+    
+}
+.input-field{
+    width:320px;
+    padding:20px;
+    background: transparent;
+    height:30px;
+    color:white;
+    border:none;
+   
+}
+.equal{
+    width:150px;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div>
+                <input type="text" id="display" class="input-field">
+            </div>
+            <div>
+                <button onclick="clearDisplay()">Ac</button>
+                <button onclick="deleteChar()">Del</button>
+                <button onclick="append('.')">.</button>
+                <button onclick="append('/')">/</button>
+            </div>
+            <div>
+                <button onclick="append('7')">7</button>
+                <button  onclick="append('8')">8</button>
+                <button  onclick="append('9')">9</button>
+                <button  onclick="append('*')">*</button>
+            </div>
+            <div>
+                <button  onclick="append('4')">4</button>
+                <button  onclick="append('5')">5</button>
+                <button  onclick="append('6')">6</button>
+                <button  onclick="append('-')">-</button>
+            </div>
+            <div>
+                <button  onclick="append('1')">1</button>
+                <button  onclick="append('2')">2</button>
+                <button  onclick="append('3')">3</button>
+                <button  onclick="append('+')">+</button>
+            </div>
+            <div>
+                <button  onclick="append('00')">00</button>
+                <button  onclick="append('0')">0</button>
+                <button class="equal" onclick="calculate()">=</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let display=document.getElementById("display");
+        function append(value){
+            display.value+=value;
+        }
+        function clearDisplay(){
+            display.value="";
+        }
+        function deleteChar(){
+            display.value=display.value.slice(0,-1);
+        }
+        function calculate(){
+
+            display.value=eval(display.value);
+        }
+    </script>
+</body>
+</html>

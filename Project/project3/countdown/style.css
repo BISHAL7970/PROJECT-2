@@ -1,0 +1,55 @@
+body{
+    margin:0;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+    height:100vh;
+    font-family:cursive;
+    background-color:slateblue;
+}
+h2{
+    color:white;
+    text-transform: uppercase;
+    letter-spacing:4px;
+}
+.year{
+    font-size:5em;
+    color:white;
+    font-weight:bold;
+}
+.countdown{
+    margin:30px;
+    background-color:rgba(0,0,0,.1);
+    width:100%;
+    color:white;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+.countdown div{
+    margin:0 15px;
+    font-size:2.5em;
+    font-weight:500;
+    position:relative;
+}
+.countdown div::before{
+    content:"";
+    position:absolute;
+    bottom:-30px;
+    text-transform: uppercase;
+    
+    font-size:.35em;
+}
+.countdown #day::before{
+    content:"Days";
+}
+.countdown #hour::before{
+    content:"Hours";
+}
+.countdown #minute::before{
+    content:"Minutes";
+}
+.countdown #second::before{
+    content:"Second";
+}
